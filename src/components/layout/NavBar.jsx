@@ -16,12 +16,12 @@ const NavBar = () => {
 	return (
 		<nav className="navbar navbar-expand-lg bg-body-tertiary px-5 shadow mt-5 sticky-top">
 			<div className="container-fluid">
-				<Link to={""} className="navbar-brand">
+				<div className="navbar-brand">
 					<a href="https://www.linkedin.com/in/dhruv-tyagi-a80868280/" target="_blank" rel="noopener noreferrer" style={{ textDecoration: 'none' }}>
 						<span className="navbar-brand hotel-color" style={{ fontSize: '1.3em', fontWeight: 'bold', fontFamily: 'cursive' }}>Tyagi Internationals</span>
 					</a>
 
-				</Link>
+				</div>
 
 				<button
 					className="navbar-toggler"

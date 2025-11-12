@@ -12,6 +12,14 @@ export const getHeader = () => {
 	}
 }
 
+export const getFormDataHeaders = () => {
+	const token = localStorage.getItem("token")
+	return {
+		Authorization: `Bearer ${token}`,
+		"Content-Type": "multipart/form-data"
+	}
+}
+
 
 export async function addRoom(photo, roomType, roomPrice) {
 	const formData = new FormData()
@@ -20,7 +28,7 @@ export async function addRoom(photo, roomType, roomPrice) {
 	formData.append("roomPrice", roomPrice)
 
 	const response = await api.post("/rooms/add/new-room", formData,{
-		headers: getHeader()
+		headers: getFormDataHeaders()
 	})
 	if (response.status === 201) {
 		return true
@@ -66,7 +74,7 @@ export async function updateRoom(roomId, roomData) {
 	formData.append("roomPrice", roomData.roomPrice)
 	formData.append("photo", roomData.photo)
 	const response = await api.put(`/rooms/update/${roomId}`, formData,{
-		headers: getHeader()
+		headers: getFormDataHeaders()
 	})
 	return response
 }
@@ -146,7 +154,7 @@ export async function registerUser(registration) {
 		const response = await api.post("/auth/register-user", registration)
 		return response.data
 	} catch (error) {
-		if (error.reeponse && error.response.data) {
+		if (error.response && error.response.data) {
 			throw new Error(error.response.data)
 		} else {
 			throw new Error(`User registration error : ${error.message}`)

@@ -1,7 +1,7 @@
 import React, { useState } from "react"
 import { addRoom } from "../utils/ApiFunctions"
-import RoomTypeSelector from "../common/RoomTypeSelector"
 import { Link } from "react-router-dom"
+import { useNavigate } from "react-router-dom";
 
 const AddRoom = () => {
 	const [newRoom, setNewRoom] = useState({
@@ -9,6 +9,8 @@ const AddRoom = () => {
 		roomType: "",
 		roomPrice: ""
 	})
+
+	const navigate = useNavigate();
 
 	const [successMessage, setSuccessMessage] = useState("")
 	const [errorMessage, setErrorMessage] = useState("")
@@ -38,10 +40,11 @@ const AddRoom = () => {
 		try {
 			const success = await addRoom(newRoom.photo, newRoom.roomType, newRoom.roomPrice)
 			if (success !== undefined) {
-				setSuccessMessage("A new room was  added successfully !")
+				setSuccessMessage("A new room was added successfully!")
 				setNewRoom({ photo: null, roomType: "", roomPrice: "" })
 				setImagePreview("")
 				setErrorMessage("")
+				navigate("/existing-rooms");
 			} else {
 				setErrorMessage("Error adding new room")
 			}
@@ -53,6 +56,8 @@ const AddRoom = () => {
 			setErrorMessage("")
 		}, 3000)
 	}
+	
+	const roomTypes = ["STANDARD", "PREMIUM", "DELUXE"];
 
 	return (
 		<>
@@ -72,10 +77,21 @@ const AddRoom = () => {
 									Room Type
 								</label>
 								<div>
-									<RoomTypeSelector
-										handleRoomInputChange={handleRoomInputChange}
-										newRoom={newRoom}
-									/>
+									<div>
+										<select
+											required
+											className="form-select"
+											name="roomType"
+											onChange={handleRoomInputChange}
+											value={newRoom.roomType}>
+											<option value="">Select a room type</option>
+											{roomTypes.map((type, index) => (
+												<option key={index} value={type}>
+													{type}
+												</option>
+											))}
+										</select>
+									</div>
 								</div>
 							</div>
 							<div className="mb-3">
@@ -103,6 +119,7 @@ const AddRoom = () => {
 									id="photo"
 									type="file"
 									className="form-control"
+									accept="image/*"
 									onChange={handleImageChange}
 								/>
 								{imagePreview && (

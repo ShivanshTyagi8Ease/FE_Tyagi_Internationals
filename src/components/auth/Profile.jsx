@@ -86,18 +86,7 @@ const Profile = () => {
 						<div className="col-md-10 mx-auto">
 							<div className="card mb-3 shadow">
 								<div className="row g-0">
-									<div className="col-md-2">
-										<div className="d-flex justify-content-center align-items-center mb-4">
-											<img
-												src="https://themindfulaimanifesto.org/wp-content/uploads/2020/09/male-placeholder-image.jpeg"
-												alt="Profile"
-												className="rounded-circle"
-												style={{ width: "150px", height: "150px", objectFit: "cover" }}
-											/>
-										</div>
-									</div>
-
-									<div className="col-md-10">
+									<div className="col-md-12">
 										<div className="card-body">
 											<div className="form-group row">
 												<label className="col-md-2 col-form-label fw-bold">ID:</label>
@@ -132,7 +121,23 @@ const Profile = () => {
 											<hr />
 
 											<div className="form-group row">
-												<label className="col-md-2 col-form-label fw-bold">Roles:</label>
+												<label className="col-md-2 col-form-label fw-bold">Aadhaar:</label>
+												<div className="col-md-10">
+													<p className="card-text">{user.aadhaar}</p>
+												</div>
+											</div>
+											<hr />
+
+											<div className="form-group row">
+												<label className="col-md-2 col-form-label fw-bold">Phone:</label>
+												<div className="col-md-10">
+													<p className="card-text">{user.phone}</p>
+												</div>
+											</div>
+											<hr />
+
+											<div className="form-group row">
+												<label className="col-md-2 col-form-label fw-bold">Role:</label>
 												<div className="col-md-10">
 													<ul className="list-unstyled">
 														{user.roles.map((role) => (

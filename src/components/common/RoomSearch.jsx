@@ -3,7 +3,6 @@ import { Form, Button, Row, Col, Container } from "react-bootstrap"
 import moment from "moment"
 import { getAvailableRooms } from "../utils/ApiFunctions"
 import RoomSearchResults from "./RoomSearchResult"
-import RoomTypeSelector from "./RoomTypeSelector"
 
 const RoomSearch = () => {
 	const [searchQuery, setSearchQuery] = useState({
@@ -60,6 +59,8 @@ const RoomSearch = () => {
 		setAvailableRooms([])
 	}
 
+	const roomTypes = ["STANDARD", "PREMIUM", "DELUXE"];
+
 	return (
 		<>
 			<Container className="shadow mt-n5 mb-5 py-5">
@@ -93,10 +94,21 @@ const RoomSearch = () => {
 							<Form.Group controlId="roomType">
 								<Form.Label>Room Type</Form.Label>
 								<div className="d-flex">
-									<RoomTypeSelector
-										handleRoomInputChange={handleInputChange}
-										newRoom={searchQuery}
-									/>
+									<div>
+										<select
+											required
+											className="form-select"
+											name="roomType"
+											onChange={handleInputChange}
+											value={searchQuery.roomType}>
+											<option value="">Select a room type</option>
+											{roomTypes.map((type, index) => (
+												<option key={index} value={type}>
+													{type}
+												</option>
+											))}
+										</select>
+									</div>
 									<Button variant="secondary" type="submit" className="ml-2">
 										Search
 									</Button>
